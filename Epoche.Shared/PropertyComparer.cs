@@ -43,7 +43,11 @@ public sealed class PropertyComparer<T, TProperty> : IComparer<T> where T : clas
         {
             return ObjectsEqualIfPropertiesEqual ? 0 : CompareEqual(x, y);
         }
-        return Ascending ? cmp : -cmp;
+        if (Ascending)
+        {
+            return cmp > 0 ? 1 : -1;
+        }
+        return cmp > 0 ? -1 : 1;
     }
 
     int CompareEqual(T x, T y)
@@ -52,6 +56,14 @@ public sealed class PropertyComparer<T, TProperty> : IComparer<T> where T : clas
             x is IComparable<T> c ? c.CompareTo(y) :
             y is IComparable<T> c2 ? -c2.CompareTo(x) :
             ObjectIdHelper.GetId(x).CompareTo(ObjectIdHelper.GetId(y));
-        return Ascending ? cmp : -cmp;
+        if (cmp == 0)
+        {
+            return 0;
+        }
+        if (Ascending)
+        {
+            return cmp > 0 ? 1 : -1;
+        }
+        return cmp > 0 ? -1 : 1;
     }
 }
