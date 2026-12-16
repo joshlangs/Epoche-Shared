@@ -23,7 +23,7 @@ public sealed class IsoDateTimeConverter : JsonConverter<DateTime>
         }
 
         DateTime value;
-        if (!reader.HasValueSequence && reader.ValueSpan.Length < 1024)
+        if (!reader.HasValueSequence && reader.ValueSpan.Length < 1024 && !reader.ValueIsEscaped)
         {
             Span<char> str = stackalloc char[reader.ValueSpan.Length];
             if (reader.ValueSpan.TryToAsciiCharSpan(str))

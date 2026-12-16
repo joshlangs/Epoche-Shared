@@ -13,7 +13,7 @@ public sealed class BigFractionConverter : JsonConverter<BigFraction>
         {
             throw new InvalidOperationException("Only string can be converted to BigFraction with this converter");
         }
-        if (!reader.HasValueSequence && reader.ValueSpan.Length < 1024)
+        if (!reader.HasValueSequence && reader.ValueSpan.Length < 1024 && !reader.ValueIsEscaped)
         {
             Span<char> str = stackalloc char[reader.ValueSpan.Length];
             if (reader.ValueSpan.TryToAsciiCharSpan(str))

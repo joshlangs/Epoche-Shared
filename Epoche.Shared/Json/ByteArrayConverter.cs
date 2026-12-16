@@ -13,7 +13,15 @@ public sealed class ByteArrayConverter : JsonConverter<byte[]>
         {
             throw new InvalidOperationException("Only string can be converted to byte[] with this converter");
         }
-
+        if (reader.ValueIsEscaped)
+        {
+            var str = reader.GetString();
+            if (string.IsNullOrEmpty(str))
+            {
+                return [];
+            }
+            return str.ToHexBytes();
+        }
         if (reader.HasValueSequence)
         {
             var hexSequence = reader.ValueSequence;

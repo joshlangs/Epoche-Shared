@@ -15,7 +15,7 @@ public sealed class BigIntegerConverter : JsonConverter<BigInteger>
         {
             throw new InvalidOperationException("Only string can be converted to BigInteger with this converter");
         }
-        if (!reader.HasValueSequence && reader.ValueSpan.Length < 1024)
+        if (!reader.HasValueSequence && reader.ValueSpan.Length < 1024 && !reader.ValueIsEscaped)
         {
             Span<char> str = stackalloc char[reader.ValueSpan.Length];
             if (reader.ValueSpan.TryToAsciiCharSpan(str) && str.Length > 0 && str[0] != '+')

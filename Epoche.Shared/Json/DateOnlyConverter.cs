@@ -18,7 +18,7 @@ public sealed class DateOnlyConverter : JsonConverter<DateOnly>
             throw new InvalidOperationException("Only string can be converted to DateOnly with this converter");
         }
 
-        if (!reader.HasValueSequence)
+        if (!reader.HasValueSequence && !reader.ValueIsEscaped)
         {
             var s = reader.ValueSpan;
             if (s.Length == 10 &&

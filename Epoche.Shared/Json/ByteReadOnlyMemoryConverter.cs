@@ -14,6 +14,15 @@ public sealed class ByteReadOnlyMemoryConverter : JsonConverter<ReadOnlyMemory<b
             throw new InvalidOperationException("Only string can be converted to ReadOnlyMemory<byte> with this converter");
         }
 
+        if (reader.ValueIsEscaped)
+        {
+            var str = reader.GetString();
+            if (string.IsNullOrEmpty(str))
+            {
+                return ReadOnlyMemory<byte>.Empty;
+            }
+            return str.ToHexBytes();
+        }
         if (reader.HasValueSequence)
         {
             var hexSequence = reader.ValueSequence;
