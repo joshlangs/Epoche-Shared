@@ -19,11 +19,11 @@ public sealed class ConcurrentSet<T>: IEnumerable<T> where T : notnull
     }
     public ConcurrentSet(IEnumerable<T> items)
     {
-        Dictionary = new(items.Select(x => new KeyValuePair<T, IntPtr>(x, IntPtr.Zero)));
+        Dictionary = new(items.Distinct().Select(x => new KeyValuePair<T, IntPtr>(x, IntPtr.Zero)));
     }
     public ConcurrentSet(IEnumerable<T> items, IEqualityComparer<T> equalityComparer)
     {
-        Dictionary = new(items.Select(x => new KeyValuePair<T, IntPtr>(x, IntPtr.Zero)), equalityComparer);
+        Dictionary = new(items.Distinct(equalityComparer).Select(x => new KeyValuePair<T, IntPtr>(x, IntPtr.Zero)), equalityComparer);
     }
 
     public bool Add(T item) => Dictionary.TryAdd(item, IntPtr.Zero);
