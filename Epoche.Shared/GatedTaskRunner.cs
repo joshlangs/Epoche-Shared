@@ -40,10 +40,8 @@ public sealed class GatedTaskRunner
             }
             var cts = CancellationTokenSource = new();
             OutstandingTask = createTask(cts.Token);
-            var withCancellation = OutstandingTask.WithCancellation(cancellationToken);
-            withCancellation.ContinueWith(t => cts.Dispose(), TaskContinuationOptions.ExecuteSynchronously);
-            OutstandingTask.ContinueWith(ClearOutstandingTask);
-            return withCancellation;
+            OutstandingTask.ContinueWith(t => cts.Dispose(), TaskContinuationOptions.ExecuteSynchronously).ContinueWith(ClearOutstandingTask);
+            return OutstandingTask.WithCancellation(cancellationToken);
         }
     }
 
@@ -127,10 +125,8 @@ public sealed class GatedTaskRunner<T>
             }
             var cts = CancellationTokenSource = new();
             OutstandingTask = createTask(cts.Token);
-            var withCancellation = OutstandingTask.WithCancellation(cancellationToken);
-            withCancellation.ContinueWith(t => cts.Dispose(), TaskContinuationOptions.ExecuteSynchronously);
-            OutstandingTask.ContinueWith(ClearOutstandingTask);
-            return withCancellation;
+            OutstandingTask.ContinueWith(t => cts.Dispose(), TaskContinuationOptions.ExecuteSynchronously).ContinueWith(ClearOutstandingTask);
+            return OutstandingTask.WithCancellation(cancellationToken);
         }
     }
 
