@@ -43,7 +43,7 @@ public static class IsoDateCheater
 
     static bool TryParseExactUtc(ReadOnlySpan<char> dateString, ReadOnlySpan<char> format, out DateTime date)
     {        
-        if (DateTime.TryParseExact(dateString, format, null, DateTimeStyles.RoundtripKind, out date))
+        if (DateTime.TryParseExact(dateString, format, CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind, out date))
         {
             date = new DateTime(date.Ticks, DateTimeKind.Utc);
             return true;

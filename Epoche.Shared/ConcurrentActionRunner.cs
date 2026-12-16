@@ -11,7 +11,6 @@ public static class ConcurrentActionRunner
         var tasks = new ConcurrentSet<Task>();
         void release(Task t)
         {
-            tasks.Remove(t);
             if (t.Exception is Exception e)
             {
                 lock (exceptions)
@@ -19,6 +18,7 @@ public static class ConcurrentActionRunner
                     exceptions.Add(e);
                 }
             }
+            tasks.Remove(t);
             semaphore.Release();
         }
         var stoppedEarly = false;

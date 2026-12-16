@@ -40,6 +40,10 @@ public sealed class SHA256Stream : Stream
 
     public override int Read(byte[] buffer, int offset, int count)
     {
+        if (count == 0)
+        {
+            return 0;
+        }
         var r = Source.Read(buffer, offset, count);
         if (r > 0)
         {
@@ -54,6 +58,10 @@ public sealed class SHA256Stream : Stream
 
     public override int Read(Span<byte> buffer)
     {
+        if (buffer.Length == 0)
+        {
+            return 0;
+        }
         var r = Source.Read(buffer);
         if (r > 0)
         {
@@ -68,7 +76,11 @@ public sealed class SHA256Stream : Stream
 
     public override async Task<int> ReadAsync(byte[] buffer, int offset, int count, CancellationToken cancellationToken)
     {
-        var r = await Source.ReadAsync(buffer.AsMemory(offset, count), cancellationToken);
+        if (count == 0)
+        {
+            return 0;
+        }
+        var r = await Source.ReadAsync(buffer.AsMemory(offset, count), cancellationToken).ConfigureAwait(false);
         if (r > 0)
         {
             IncrementalSHA256.AppendData(buffer, offset, r);
@@ -82,6 +94,10 @@ public sealed class SHA256Stream : Stream
 
     public override ValueTask<int> ReadAsync(Memory<byte> buffer, CancellationToken cancellationToken = default)
     {
+        if (buffer.Length == 0)
+        {
+            return new ValueTask<int>(0);
+        }
         var readTask = Source.ReadAsync(buffer, cancellationToken);
         if (readTask.IsCompletedSuccessfully)
         {
@@ -101,7 +117,7 @@ public sealed class SHA256Stream : Stream
 
     async Task<int> ReadCoreAsync(ValueTask<int> pendingRead, Memory<byte> buffer)
     {
-        var r = await pendingRead;
+        var r = await pendingRead.ConfigureAwait(false);
         if (r > 0)
         {
             IncrementalSHA256.AppendData(buffer.Span[..r]);

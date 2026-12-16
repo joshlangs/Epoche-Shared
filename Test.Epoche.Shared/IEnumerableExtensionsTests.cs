@@ -138,4 +138,12 @@ public class IEnumerableExtensionsTests
         await Assert.That(new BigInteger[] { 4, -6, 7 }.SumBigInteger()).IsEqualTo((BigInteger)5);
     }
 
+    [Test]
+    public async Task Segment_PartialEnumerate_Progresses()
+    {
+        var nums = new int[] { 1, 2, 3 }.Segment(2);
+        var firstSegment = nums.First();
+        await Assert.That(firstSegment.First()).IsEqualTo(1);
+        await Assert.That(firstSegment.First()).IsEqualTo(2);
+    }
 }

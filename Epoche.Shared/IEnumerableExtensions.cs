@@ -22,8 +22,10 @@ public static class IEnumerableExtensions
         {
             for (var x = 0; x < maxItemsPerSegment; ++x)
             {
-                yield return enumerator.Current;
-                if (!enumerator.MoveNext())
+                var current = enumerator.Current;
+                var next = enumerator.MoveNext();
+                yield return current;
+                if (!next)
                 {
                     done = true;
                     yield break;

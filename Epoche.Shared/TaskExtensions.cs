@@ -63,7 +63,7 @@ public static class TaskExtensions
     {
         var tcs = new TaskCompletionSource();
         using var reg = cancellationToken.Register(() => tcs.TrySetCanceled());
-        await await Task.WhenAny(tcs.Task, task);
+        await await Task.WhenAny(tcs.Task, task).ConfigureAwait(false);
     }
 
     public static Task<T> WithCancellation<T>(this Task<T> task, CancellationToken cancellationToken) =>
@@ -75,6 +75,6 @@ public static class TaskExtensions
     {
         var tcs = new TaskCompletionSource<T>();
         using var reg = cancellationToken.Register(() => tcs.TrySetCanceled());
-        return await await Task.WhenAny(tcs.Task, task);
+        return await await Task.WhenAny(tcs.Task, task).ConfigureAwait(false);
     }
 }

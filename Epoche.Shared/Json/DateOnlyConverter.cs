@@ -1,4 +1,5 @@
-﻿using System.Text.Json;
+﻿using System.Globalization;
+using System.Text.Json;
 using System.Text.Json.Serialization;
 
 namespace Epoche.Shared.Json;
@@ -38,9 +39,9 @@ public sealed class DateOnlyConverter : JsonConverter<DateOnly>
             if (s?.Length == 10 &&
                 s[4] == '-' &&
                 s[7] == '-' &&
-                int.TryParse(s.AsSpan(0, 4), out var year) &&
-                int.TryParse(s.AsSpan(5, 2), out var month) &&
-                int.TryParse(s.AsSpan(8, 2), out var day))
+                int.TryParse(s.AsSpan(0, 4), NumberStyles.None, CultureInfo.InvariantCulture, out var year) &&
+                int.TryParse(s.AsSpan(5, 2), NumberStyles.None, CultureInfo.InvariantCulture, out var month) &&
+                int.TryParse(s.AsSpan(8, 2), NumberStyles.None, CultureInfo.InvariantCulture, out var day))
             {
                 return new DateOnly(year, month, day);
             }
