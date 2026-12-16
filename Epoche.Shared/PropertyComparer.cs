@@ -1,4 +1,5 @@
 ﻿namespace Epoche.Shared;
+
 public sealed class PropertyComparer<T, TProperty> : IComparer<T> where T : class
 {
     readonly bool Ascending;
@@ -52,10 +53,27 @@ public sealed class PropertyComparer<T, TProperty> : IComparer<T> where T : clas
 
     int CompareEqual(T x, T y)
     {
-        var cmp =
-            x is IComparable<T> c ? c.CompareTo(y) :
-            y is IComparable<T> c2 ? -c2.CompareTo(x) :
-            ObjectIdHelper.GetId(x).CompareTo(ObjectIdHelper.GetId(y));
+        var cmp = 0;
+        if (x is IComparable<T> c)
+        {
+            cmp = c.CompareTo(y);
+        }
+        else if (y is IComparable<T> c2)
+        {
+            cmp = c2.CompareTo(x);
+            if (cmp > 0)
+            {
+                cmp = -1;
+            }
+            else if (cmp < 0)
+            {
+                cmp = 1;
+            }
+        }
+        else
+        {
+            cmp = ObjectIdHelper.GetId(x).CompareTo(ObjectIdHelper.GetId(y));
+        }
         if (cmp == 0)
         {
             return 0;
