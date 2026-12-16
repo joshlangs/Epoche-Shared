@@ -18,8 +18,8 @@ public static class ConcurrentActionRunner
                     exceptions.Add(e);
                 }
             }
-            tasks.Remove(t);
             semaphore.Release();
+            tasks.Remove(t);
         }
         var stoppedEarly = false;
         foreach (var item in items)
